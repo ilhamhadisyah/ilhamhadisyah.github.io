@@ -84,17 +84,45 @@ footer a:hover { color: var(--accent-dark); }
 
 .hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "status avatar"
+    "eyebrow avatar"
+    "title avatar"
+    "copy avatar"
+    "actions avatar"
+    "stack avatar";
+  column-gap: clamp(2rem, 6vw, 5rem);
   align-content: center;
   min-height: min(820px, calc(100vh - 80px));
   padding-block: 5rem;
 }
 
+.hero-avatar {
+  grid-area: avatar;
+  display: block;
+  align-self: center;
+  width: 368px;
+  height: 368px;
+  width: clamp(19rem, 29vw, 23rem);
+  height: clamp(19rem, 29vw, 23rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--sage);
+  border: 12px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  box-shadow: 0 28px 75px rgba(154, 52, 18, 0.24);
+  object-fit: cover;
+  object-position: center 16%;
+}
+
 .hero-status {
+  grid-area: status;
   display: inline-flex;
   align-items: center;
   justify-self: start;
   gap: 0.55rem;
-  margin-bottom: clamp(3rem, 8vw, 6.5rem);
+  margin-bottom: clamp(2rem, 5vw, 4.5rem);
   padding: 0.45rem 0.8rem;
   background: var(--sage);
   border-radius: 999px;
@@ -102,6 +130,12 @@ footer a:hover { color: var(--accent-dark); }
   font-size: 0.78rem;
   font-weight: 750;
 }
+
+.hero .eyebrow { grid-area: eyebrow; }
+.hero h1 { grid-area: title; }
+.hero-copy { grid-area: copy; }
+.hero-actions { grid-area: actions; }
+.hero-stack { grid-area: stack; }
 
 .status-dot {
   width: 0.55rem;
@@ -572,6 +606,31 @@ footer div { display: flex; gap: 1.4rem; }
   .experience-intro,
   .education-list article { grid-template-columns: 1fr; }
 
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "avatar"
+      "status"
+      "eyebrow"
+      "title"
+      "copy"
+      "actions"
+      "stack";
+    min-height: auto;
+    padding-block: 4rem 7rem;
+  }
+
+  .hero-avatar {
+    width: 272px;
+    height: 272px;
+    width: clamp(13rem, 38vw, 17rem);
+    height: clamp(13rem, 38vw, 17rem);
+    justify-self: start;
+    margin-bottom: 2.75rem;
+    border-width: 10px;
+  }
+
+  .hero-status { margin-bottom: 2.5rem; }
   .experience-intro { gap: 1.25rem; }
   .role-heading { gap: 1.5rem; }
   .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -584,8 +643,17 @@ footer div { display: flex; gap: 1.4rem; }
 
   .site-header { align-items: flex-start; }
   nav { display: grid; grid-template-columns: repeat(2, auto); gap: 0.25rem 1rem; }
-  .hero { min-height: auto; padding-block: 5rem 7rem; }
-  .hero-status { margin-bottom: 3rem; }
+  .hero {
+    padding-block: 4rem 7rem;
+  }
+  .hero-avatar {
+    width: 208px;
+    height: 208px;
+    width: clamp(11rem, 52vw, 13rem);
+    height: clamp(11rem, 52vw, 13rem);
+    margin-bottom: 2.5rem;
+    border-width: 8px;
+  }
   h1 { font-size: clamp(2.8rem, 14vw, 4.5rem); }
   .product-grid, .skills-grid, .hire-actions, .contact-actions { grid-template-columns: 1fr; }
   .skills-grid article { min-height: auto; }
