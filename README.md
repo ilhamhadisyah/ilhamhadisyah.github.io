@@ -38,5 +38,5 @@ halaman utama harus berada di `index.html` pada root branch publikasi.
 
 ## Mengubah isi
 
-Ganti teks contoh, tautan sosial, dan data proyek pada `index.html`. Semua warna,
-tipografi, dan pengaturan responsif berada di `styles.css`.
+Profil, pengalaman, pendidikan, keahlian, dan kontak berada di `index.html`.
+Semua warna, tipografi, dan pengaturan responsif berada di `styles.css`.
